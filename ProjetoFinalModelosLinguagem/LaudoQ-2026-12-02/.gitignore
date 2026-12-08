@@ -1,0 +1,46 @@
+# ---------------------------------------------------------------------------
+# MIMIC-IV-Note is under the PhysioNet Credentialed Health Data Use Agreement,
+# which forbids redistribution. NOTHING derived from the note text may be
+# committed -- not the corpus, not the index, not the extracted diagnosis
+# sections, not judge transcripts. Only counts, rates and figures.
+# ---------------------------------------------------------------------------
+data/*
+!data/fixture/
+!data/fixture/**
+
+# Derived artefacts: these DO contain verbatim note text.
+*.parquet
+*.jsonl
+*.gguf
+
+# CSV is allowed only for the paper's own tables.
+*.csv
+!tables/*.csv
+!data/fixture/*.csv
+
+# Never, under any path.
+**/discharge*
+**/radiology*
+**/notes_index*
+**/dx_items*
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# LaTeX build products
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.toc
+paper/*.synctex.gz
+
+.DS_Store
+paper/*.blg
+paper/*.xdv
+paper/main.pdf

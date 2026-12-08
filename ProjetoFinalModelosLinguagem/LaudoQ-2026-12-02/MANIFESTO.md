@@ -1,0 +1,76 @@
+# Manifesto — LaudoQ-2026-12-02
+
+Data do pacote : 2026-12-02
+Commit         : 0f87fbbe9f6af96dcd34348b0999291b7186cfc9
+Gerado por     : scripts/build_distro.sh
+
+arquivo                                                         bytes  sha256 (12)
+.githooks/pre-commit                                             1353  de5df216c491
+.gitignore                                                        978  785fbf56fabc
+data/fixture/notas_sinteticas.csv                               19986  dab73df473f2
+docs/DiarioDePesquisa.md                                        24187  7787633b7ee6
+docs/README.md                                                   6498  f6e2f422d406
+docs/RESEARCH_LOG.md                                            68176  f59aa4262344
+figures/fig_auroc_heatmap.pdf                                   45096  e10304890cee
+figures/fig_auroc_heatmap.png                                  312260  cef48a1bec43
+figures/fig_cost_vs_detection.pdf                               21430  2e9fbd671a65
+figures/fig_cost_vs_detection.png                              129300  5f9a8d74c164
+figures/fig_paired_forest.pdf                                   24712  1d9b5e5b7253
+figures/fig_paired_forest.png                                  137526  a0360dd9aafe
+figures/fig_power_retraction.pdf                                20822  5d7b4f9c1db4
+figures/fig_power_retraction.png                               152473  8c1157bfe9a1
+LaudoQ-2026-12-02-artigo.pdf                                   180439  0a3deb33b1b7
+LEIA-ME.md                                                       4509  dea224e36be9
+notebooks/LaudoQ.ipynb                                          33976  d52b2c30ef9b
+paper/caption2.sty                                              15190  e923719d02b9
+paper/main.tex                                                  31721  68b45877e8bc
+paper/refs.bib                                                   3151  b761df8f43fd
+paper/sbc-template.sty                                           6074  dbe513d56dde
+paper/sbc.bst                                                   21864  d884c6793e4e
+requirements.txt                                                  513  89d1ea977af6
+scripts/build_distro.sh                                          6105  de9006e47876
+src/config.py                                                    9463  b5b7d6543973
+src/csvstream.py                                                 3684  64dd800b9042
+src/dxparse.py                                                  12572  b359050e2b32
+src/features.py                                                  6060  6f28f7dfa454
+src/judge.py                                                    11916  a2edb21e5c39
+src/labs.py                                                      6922  ff896b28aabb
+src/llm_client.py                                                7159  cd78ecb24e40
+src/modifiers.py                                                 5816  553f755ffe0e
+src/s01_index_notes.py                                           8766  d4fe1d990eb5
+src/s04_icd_ground.py                                           14014  54bf94e65f76
+src/s06_degrade.py                                              13786  3bfe6285ce11
+src/s07_benchmark.py                                            12065  423374827e2f
+src/s08_modifier_probe.py                                        8090  3a2c4dcea1bc
+src/s09_tables.py                                               14098  1500b183102d
+src/s10_figures.py                                              14318  b47a732e25a9
+src/s11_pt_transfer.py                                           6654  faee1315f5fe
+src/sampling.py                                                  5145  a735add1b6cf
+src/scorers.py                                                  14037  e41f1c6717b5
+src/sections.py                                                  3002  6863b709ef86
+src/utils.py                                                     6155  92a377be356c
+tables/tab_agreement.csv                                          225  490fc26e0ecf
+tables/tab_agreement.tex                                          562  87c61cd8508d
+tables/tab_auroc_raw.csv                                         7064  f15ab6cc776d
+tables/tab_auroc.csv                                              597  1b26e00f9c29
+tables/tab_auroc.tex                                             1190  f69f0840867f
+tables/tab_dataset.csv                                            384  e6b8fed84b0c
+tables/tab_dataset.tex                                            745  4ef737781135
+tables/tab_embedder.csv                                           455  c3c4910e1ffe
+tables/tab_embedder.tex                                           845  f09ec3d13789
+tables/tab_families.csv                                           450  12dd1826fb35
+tables/tab_families.tex                                           760  14b1f39b5d31
+tables/tab_judge.csv                                              556  4ba05a4158a6
+tables/tab_judge.tex                                              966  f32c7ec15d80
+tables/tab_modifier_probe.csv                                     696  f69e209dc3c6
+tables/tab_modifier.csv                                           281  0673f8e97d37
+tables/tab_modifier.tex                                           701  a24d88203c80
+tables/tab_operators.csv                                          889  f5e6bbe37e5f
+tables/tab_operators.tex                                         1346  a79a5bae9b4b
+tables/tab_parse_quality.csv                                      362  cd24281dd5c1
+tables/tab_parse_quality.tex                                      701  2bda8bfc7933
+tables/tab_pt_transfer_raw.csv                                    345  43f7bb3a2519
+tables/tab_pt_transfer.csv                                        375  af104106f820
+tables/tab_pt_transfer.tex                                        881  64b7ec9b6f08
+tables/tab_sections.csv                                           388  01e51acbce30
+tables/tab_sections.tex                                           762  95de817ed78f

@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\caption{Operadores de inje\c{c}\~ao de defeito. Todos s\~ao regra determin\'istica mais l\'exico curado: se um LLM escrevesse o texto degradado, o juiz poderia detectar estilo em vez de defeito.}
+\label{tab:operators}
+\small
+\begin{tabular}{p{4.3cm}p{1.6cm}p{6.1cm}}
+\toprule
+Operador & Eixo & Mecanismo \\
+\midrule
+\texttt{DX\_SECTION\_DROP} & D1 & remove a se\c{c}\~ao inteira \\
+\texttt{DX\_DROP} & D1 & remove $k$ itens \\
+\texttt{DX\_VAGUIFY} & D2 & termo espec\'ifico $\to$ guarda-chuva vago \\
+\texttt{DX\_DESPECIFY} & D2 & remove lado / est\'agio / organismo \\
+\texttt{INJECT\_SYMPTOM} & D2 & insere sintoma puro \\
+\texttt{INJECT\_STATUS} & D2 & insere estado ou desfecho \\
+\texttt{FLIP\_LATERALITY} & D3 & esquerda $\leftrightarrow$ direita \\
+\texttt{FLIP\_ACUITY} & D3 & agudo $\leftrightarrow$ cr\^onico \\
+\texttt{DX\_SWAP\_UNRELATED} & D3 & troca por diagn\'ostico de outra nota \\
+\texttt{DX\_CONTRADICT\_LABS} & D3 & injeta diagn\'ostico refutado pelos exames \\
+\texttt{LANG\_DEGRADE} & D4 & colapsa para sigla, for\c{c}a caixa alta \\
+\texttt{DUPLICATE\_ITEM} & D4 & duplica um item \\
+\texttt{REORDER} & controle & permuta a ordem --- escore n\~ao deve mudar \\
+\texttt{WHITESPACE\_JITTER} & controle & s\'o espa\c{c}amento --- escore n\~ao deve mudar \\
+\bottomrule
+\end{tabular}
+\end{table}

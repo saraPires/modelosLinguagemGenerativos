@@ -1,0 +1,40 @@
+#!/bin/bash
+# Refuse to commit anything that looks like MIMIC note text.
+#
+# Guard on a CONJUNCTION of two template markers: `___` alone appears
+# legitimately in LaTeX escaping and in code comments, so it is not a signal.
+#
+# The marker strings are assembled at runtime from halves. Spelled literally,
+# this script matches itself and blocks every commit -- which is exactly what
+# happened on the first attempt.
+M1="Admission"" Date:"
+M2="Discharge"" Diagnosis:"
+
+fail=0
+for f in $(git diff --cached --name-only --diff-filter=ACM); do
+  [ -f "$f" ] || continue
+  # The hook and the research log discuss the markers by name; both are ours.
+  case "$f" in
+    .githooks/*|data/fixture/*|RESEARCH_LOG.md) continue ;;
+  esac
+
+  if grep -q -- "$M1" "$f" 2>/dev/null && grep -q -- "$M2" "$f" 2>/dev/null; then
+    echo "BLOCKED: $f carries discharge-summary template markers (possible PHI)"
+    fail=1
+  fi
+  case "$f" in
+    *.parquet|*.jsonl|*.gguf)
+      echo "BLOCKED: $f is a derived data artefact"; fail=1 ;;
+  esac
+  sz=$(wc -c < "$f" 2>/dev/null || echo 0)
+  case "$f" in
+    figures/*|paper/*) ;;
+    *) [ "$sz" -gt 1048576 ] && { echo "BLOCKED: $f is $((sz/1024)) KB (>1 MB outside figures/)"; fail=1; } ;;
+  esac
+done
+if [ "$fail" = 1 ]; then
+  echo
+  echo "Commit refused. The PhysioNet DUA forbids redistributing note text."
+  exit 1
+fi
+exit 0

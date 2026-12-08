@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Diferen\c{c}as \textbf{pareadas} de AUROC nas mesmas notas. Comparar dois intervalos sobrepostos n\~ao \'e teste; a diferen\c{c}a pareada \'e. O \'unico efeito significativo \'e o do \emph{prompt}.}
+\label{tab:judge}
+\small
+\begin{tabular}{llrrlc}
+\toprule
+Compara\c{c}\~ao & Eixo & $n$ & $\Delta$ AUROC & IC 95\% & Sig.? \\
+\midrule
+\texttt{mod} $-$ \texttt{gen} & acuidade & 58 & $+0{,}065$ & $[+0{,}018; +0{,}115]$ & \textbf{sim} \\
+\texttt{mod} $-$ \texttt{gen} & lateralid. & 54 & $+0{,}045$ & $[-0{,}012; +0{,}106]$ & n\~ao \\
+\texttt{mod} $-$ regra & acuidade & 59 & $+0{,}053$ & $[-0{,}034; +0{,}142]$ & n\~ao \\
+\texttt{mod} $-$ regra & lateralid. & 54 & $-0{,}018$ & $[-0{,}104; +0{,}064]$ & n\~ao \\
+\texttt{gen} $-$ regra & acuidade & 58 & $-0{,}009$ & $[-0{,}095; +0{,}079]$ & n\~ao \\
+\texttt{gen} $-$ regra & lateralid. & 54 & $-0{,}063$ & $[-0{,}132; +0{,}004]$ & n\~ao \\
+\bottomrule
+\end{tabular}
+\end{table}

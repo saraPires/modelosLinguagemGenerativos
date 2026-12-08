@@ -1,0 +1,902 @@
+note_id,subject_id,hadm_id,note_type,note_seq,charttime,storetime,text
+90000001-DS-1,90000001,80000001,DS,1,2150-01-01 00:00:00,2150-01-02 00:00:00," 
+Name:  ___                     Unit No:   ___
+ 
+Admission Date:  ___              Discharge Date:   ___
+ 
+Date of Birth:  ___             Sex:   ___
+ 
+Service: MEDICINE
+ 
+Allergies: 
+No Known Allergies / Adverse Drug Reactions
+ 
+Attending: ___
+ 
+Chief Complaint:
+Dyspnea and left leg swelling
+ 
+Major Surgical or Invasive Procedure:
+None
+
+ 
+History of Present Illness:
+___ with the complaint above. Synthetic record, no real patient.
+ 
+Past Medical History:
+Hypertension, hyperlipidemia.
+ 
+Social History:
+___
+Family History:
+___
+ 
+Physical Exam:
+Vitals stable. Synthetic exam.
+ 
+Pertinent Results:
+___ 06:40AM BLOOD WBC-14.1* RBC-3.52* Hgb-10.1* Hct-30.4* Plt-402*
+___ 06:40AM BLOOD Glucose-188* UreaN-42* Creat-2.4* Na-133* K-5.1 Cl-99 HCO3-19* AnGap-19*
+___ 06:40AM BLOOD ALT(SGPT)-64* AST(SGOT)-71* TotBili-1.9*
+___ 05:10PM BLOOD WBC-14.7* RBC-3.6* Hgb-10.5* Hct-31.6* Plt-418.1*
+___ 05:10PM BLOOD Glucose-195.5* UreaN-43.7* Creat-2.5* Na-138.3* K-5.2 Cl-103 HCO3-19.8* AnGap-19.8*
+___ 05:10PM BLOOD ALT(SGPT)-66.6* AST(SGOT)-73.8* TotBili-2*
+ 
+Brief Hospital Course:
+# Acute on chronic systolic CHF: diuresed.
+# Left lower extremity cellulitis: treated.
+ 
+Medications on Admission:
+1. Aspirin 81 mg PO DAILY
+
+ 
+Discharge Medications:
+1. Metoprolol Succinate XL 50 mg PO DAILY 
+RX *metoprolol succinate 50 mg 1 tablet(s) by mouth daily Disp #*30 Tablet Refills:*0
+2. Atorvastatin 40 mg PO QPM 
+3. Furosemide 20 mg PO DAILY
+ 
+Discharge Disposition:
+Home
+ 
+Discharge Diagnosis:
+-Acute on chronic systolic heart failure
+-Left lower extremity cellulitis
+-Type 2 diabetes mellitus with nephropathy
+-Hypertension
+
+ 
+Discharge Condition:
+Mental Status: Clear and coherent.
+Level of Consciousness: Alert and interactive.
+Activity Status: Ambulatory - Independent
+
+ 
+Discharge Instructions:
+Synthetic instructions.
+ 
+Followup Instructions:
+___
+"
+90000002-DS-2,90000002,80000002,DS,2,2150-01-01 00:00:00,2150-01-02 00:00:00," 
+Name:  ___                     Unit No:   ___
+ 
+Admission Date:  ___              Discharge Date:   ___
+ 
+Date of Birth:  ___             Sex:   ___
+ 
+Service: MEDICINE
+ 
+Allergies: 
+No Known Allergies / Adverse Drug Reactions
+ 
+Attending: ___
+ 
+Chief Complaint:
+Cough and fever
+ 
+Major Surgical or Invasive Procedure:
+None
+
+ 
+History of Present Illness:
+___ with the complaint above. Synthetic record, no real patient.
+ 
+Past Medical History:
+Hypertension, hyperlipidemia.
+ 
+Social History:
+___
+Family History:
+___
+ 
+Physical Exam:
+Vitals stable. Synthetic exam.
+ 
+Pertinent Results:
+___ 06:40AM BLOOD WBC-14.1* RBC-3.52* Hgb-10.1* Hct-30.4* Plt-402*
+___ 06:40AM BLOOD Glucose-188* UreaN-42* Creat-2.4* Na-133* K-5.1 Cl-99 HCO3-19* AnGap-19*
+___ 06:40AM BLOOD ALT(SGPT)-64* AST(SGOT)-71* TotBili-1.9*
+___ 05:10PM BLOOD WBC-14.7* RBC-3.6* Hgb-10.5* Hct-31.6* Plt-418.1*
+___ 05:10PM BLOOD Glucose-195.5* UreaN-43.7* Creat-2.5* Na-138.3* K-5.2 Cl-103 HCO3-19.8* AnGap-19.8*
+___ 05:10PM BLOOD ALT(SGPT)-66.6* AST(SGOT)-73.8* TotBili-2*
+ 
+Brief Hospital Course:
+# Right middle lobe pneumonia: antibiotics.
+# COPD: stable.
+ 
+Medications on Admission:
+1. Aspirin 81 mg PO DAILY
+
+ 
+Discharge Medications:
+1. Amoxicillin-Clavulanic Acid 875 mg PO Q12H
+2. Acetaminophen ___ mg PO Q6H:PRN pain
+ 
+Discharge Disposition:
+Home
+ 
+Discharge Diagnosis:
+PRIMARY DIAGNOSIS
+=================
+Right middle lobe pneumonia
+Acute hypoxic respiratory failure
+
+SECONDARY DIAGNOSES
+===================
+Chronic obstructive pulmonary disease
+Hyperlipidemia
+
+ 
+Discharge Condition:
+Mental Status: Clear and coherent.
+Level of Consciousness: Alert and interactive.
+Activity Status: Ambulatory - Independent
+
+ 
+Discharge Instructions:
+Synthetic instructions.
+ 
+Followup Instructions:
+___
+"
+90000003-DS-3,90000003,80000003,DS,3,2150-01-01 00:00:00,2150-01-02 00:00:00," 
+Name:  ___                     Unit No:   ___
+ 
+Admission Date:  ___              Discharge Date:   ___
+ 
+Date of Birth:  ___             Sex:   ___
+ 
+Service: MEDICINE
+ 
+Allergies: 
+No Known Allergies / Adverse Drug Reactions
+ 
+Attending: ___
+ 
+Chief Complaint:
+Decreased urine output
+ 
+Major Surgical or Invasive Procedure:
+None
+
+ 
+History of Present Illness:
+___ with the complaint above. Synthetic record, no real patient.
+ 
+Past Medical History:
+Hypertension, hyperlipidemia.
+ 
+Social History:
+___
+Family History:
+___
+ 
+Physical Exam:
+Vitals stable. Synthetic exam.
+ 
+Pertinent Results:
+___ 06:40AM BLOOD WBC-14.1* RBC-3.52* Hgb-10.1* Hct-30.4* Plt-402*
+___ 06:40AM BLOOD Glucose-188* UreaN-42* Creat-2.4* Na-133* K-5.1 Cl-99 HCO3-19* AnGap-19*
+___ 06:40AM BLOOD ALT(SGPT)-64* AST(SGOT)-71* TotBili-1.9*
+___ 05:10PM BLOOD WBC-14.7* RBC-3.6* Hgb-10.5* Hct-31.6* Plt-418.1*
+___ 05:10PM BLOOD Glucose-195.5* UreaN-43.7* Creat-2.5* Na-138.3* K-5.2 Cl-103 HCO3-19.8* AnGap-19.8*
+___ 05:10PM BLOOD ALT(SGPT)-66.6* AST(SGOT)-73.8* TotBili-2*
+ 
+Brief Hospital Course:
+# Synthetic course. Treated and improved.
+ 
+Medications on Admission:
+1. Aspirin 81 mg PO DAILY
+
+ 
+Discharge Medications:
+1. Metoprolol Succinate XL 50 mg PO DAILY 
+RX *metoprolol succinate 50 mg 1 tablet(s) by mouth daily Disp #*30 Tablet Refills:*0
+2. Atorvastatin 40 mg PO QPM 
+3. Furosemide 20 mg PO DAILY
+ 
+Discharge Disposition:
+Home
+ 
+Discharge Diagnosis:
+#Acute kidney injury
+#Hyperkalemia
+#Chronic kidney disease, stage ___
+
+ 
+Discharge Condition:
+Mental Status: Clear and coherent.
+Level of Consciousness: Alert and interactive.
+Activity Status: Ambulatory - Independent
+
+ 
+Discharge Instructions:
+Synthetic instructions.
+ 
+Followup Instructions:
+___
+"
+90000004-DS-4,90000004,80000004,DS,4,2150-01-01 00:00:00,2150-01-02 00:00:00," 
+Name:  ___                     Unit No:   ___
+ 
+Admission Date:  ___              Discharge Date:   ___
+ 
+Date of Birth:  ___             Sex:   ___
+ 
+Service: ORTHOPAEDICS
+ 
+Allergies: 
+No Known Allergies / Adverse Drug Reactions
+ 
+Attending: ___
+ 
+Chief Complaint:
+Fall with left hip pain
+ 
+Major Surgical or Invasive Procedure:
+None
+
+ 
+History of Present Illness:
+___ with the complaint above. Synthetic record, no real patient.
+ 
+Past Medical History:
+Hypertension, hyperlipidemia.
+ 
+Social History:
+___
+Family History:
+___
+ 
+Physical Exam:
+Vitals stable. Synthetic exam.
+ 
+Pertinent Results:
+___ 05:50AM BLOOD WBC-6.6 Hgb-13.9 Hct-41.2 Plt-198
+___ 05:50AM BLOOD Creat-1.0 Na-139 K-4.1 Mg-2.0 Ca-9.3
+___ 03:20PM BLOOD WBC-6.7 Hgb-14.5 Hct-42.8 Plt-205.9
+___ 03:20PM BLOOD Creat-1.1 Na-144.6 K-4.2 Mg-2.1 Ca-9.4
+ 
+Brief Hospital Course:
+# Synthetic course. Treated and improved.
+ 
+Medications on Admission:
+1. Aspirin 81 mg PO DAILY
+
+ 
+Discharge Medications:
+1. Metoprolol Succinate XL 50 mg PO DAILY 
+RX *metoprolol succinate 50 mg 1 tablet(s) by mouth daily Disp #*30 Tablet Refills:*0
+2. Atorvastatin 40 mg PO QPM 
+3. Furosemide 20 mg PO DAILY
+ 
+Discharge Disposition:
+Home
+ 
+Discharge Diagnosis:
+1) Left femoral neck fracture
+2) Osteoporosis
+3) Chronic anticoagulation
+
+ 
+Discharge Condition:
+Mental Status: Clear and coherent.
+Level of Consciousness: Alert and interactive.
+Activity Status: Ambulatory - requires assistance or aid (walker/cane)
+
+ 
+Discharge Instructions:
+Synthetic instructions.
+ 
+Followup Instructions:
+___
+"
+90000005-DS-5,90000005,80000005,DS,5,2150-01-01 00:00:00,2150-01-02 00:00:00," 
+Name:  ___                     Unit No:   ___
+ 
+Admission Date:  ___              Discharge Date:   ___
+ 
+Date of Birth:  ___             Sex:   ___
+ 
+Service: MEDICINE
+ 
+Allergies: 
+No Known Allergies / Adverse Drug Reactions
+ 
+Attending: ___
+ 
+Chief Complaint:
+Routine admission
+ 
+Major Surgical or Invasive Procedure:
+None
+
+ 
+History of Present Illness:
+___ with the complaint above. Synthetic record, no real patient.
+ 
+Past Medical History:
+Hypertension, hyperlipidemia.
+ 
+Social History:
+___
+Family History:
+___
+ 
+Physical Exam:
+Vitals stable. Synthetic exam.
+ 
+Pertinent Results:
+___ 07:15AM BLOOD WBC-8.2 RBC-4.11 Hgb-12.6 Hct-37.8 Plt-233
+___ 07:15AM BLOOD Glucose-96 UreaN-14 Creat-0.9 Na-140 K-3.8 Cl-104 HCO3-25 AnGap-14
+___ 04:30PM BLOOD WBC-8.3 RBC-4.2 Hgb-13.1 Hct-39.3 Plt-242.3
+___ 04:30PM BLOOD Glucose-99.8 UreaN-14.6 Creat-1 Na-145.6 K-3.9 Cl-108.2 HCO3-26 AnGap-14.6
+ 
+Brief Hospital Course:
+# Synthetic course. Treated and improved.
+ 
+Medications on Admission:
+1. Aspirin 81 mg PO DAILY
+
+ 
+Discharge Medications:
+1. Metoprolol Succinate XL 50 mg PO DAILY 
+RX *metoprolol succinate 50 mg 1 tablet(s) by mouth daily Disp #*30 Tablet Refills:*0
+2. Atorvastatin 40 mg PO QPM 
+3. Furosemide 20 mg PO DAILY
+ 
+Discharge Disposition:
+Home
+ 
+Discharge Diagnosis:
+HTN
+CAD
+GERD
+
+ 
+Discharge Condition:
+Mental Status: Clear and coherent.
+Level of Consciousness: Alert and interactive.
+Activity Status: Ambulatory - Independent
+
+ 
+Discharge Instructions:
+Synthetic instructions.
+ 
+Followup Instructions:
+___
+"
+90000006-DS-6,90000006,80000006,DS,6,2150-01-01 00:00:00,2150-01-02 00:00:00," 
+Name:  ___                     Unit No:   ___
+ 
+Admission Date:  ___              Discharge Date:   ___
+ 
+Date of Birth:  ___             Sex:   ___
+ 
+Service: SURGERY
+ 
+Allergies: 
+No Known Allergies / Adverse Drug Reactions
+ 
+Attending: ___
+ 
+Chief Complaint:
+Right upper quadrant pain
+ 
+Major Surgical or Invasive Procedure:
+None
+
+ 
+History of Present Illness:
+___ with the complaint above. Synthetic record, no real patient.
+ 
+Past Medical History:
+Hypertension, hyperlipidemia.
+ 
+Social History:
+___
+Family History:
+___
+ 
+Physical Exam:
+Vitals stable. Synthetic exam.
+ 
+Pertinent Results:
+___ 06:40AM BLOOD WBC-14.1* RBC-3.52* Hgb-10.1* Hct-30.4* Plt-402*
+___ 06:40AM BLOOD Glucose-188* UreaN-42* Creat-2.4* Na-133* K-5.1 Cl-99 HCO3-19* AnGap-19*
+___ 06:40AM BLOOD ALT(SGPT)-64* AST(SGOT)-71* TotBili-1.9*
+___ 05:10PM BLOOD WBC-14.7* RBC-3.6* Hgb-10.5* Hct-31.6* Plt-418.1*
+___ 05:10PM BLOOD Glucose-195.5* UreaN-43.7* Creat-2.5* Na-138.3* K-5.2 Cl-103 HCO3-19.8* AnGap-19.8*
+___ 05:10PM BLOOD ALT(SGPT)-66.6* AST(SGOT)-73.8* TotBili-2*
+ 
+Brief Hospital Course:
+# Synthetic course. Treated and improved.
+ 
+Medications on Admission:
+1. Aspirin 81 mg PO DAILY
+
+ 
+Discharge Medications:
+1. Amoxicillin-Clavulanic Acid 875 mg PO Q12H
+2. Acetaminophen ___ mg PO Q6H:PRN pain
+ 
+Discharge Disposition:
+Home
+ 
+Discharge Diagnosis:
+Acute cholecystitis status post laparoscopic cholecystectomy
+complicated by a small bile leak managed conservatively without
+further intervention
+
+ 
+Discharge Condition:
+Mental Status: Clear and coherent.
+Level of Consciousness: Alert and interactive.
+Activity Status: Ambulatory - Independent
+
+ 
+Discharge Instructions:
+Synthetic instructions.
+ 
+Followup Instructions:
+___
+"
+90000007-DS-7,90000007,80000007,DS,7,2150-01-01 00:00:00,2150-01-02 00:00:00," 
+Name:  ___                     Unit No:   ___
+ 
+Admission Date:  ___              Discharge Date:   ___
+ 
+Date of Birth:  ___             Sex:   ___
+ 
+Service: NEUROLOGY
+ 
+Allergies: 
+No Known Allergies / Adverse Drug Reactions
+ 
+Attending: ___
+ 
+Chief Complaint:
+Left-sided weakness
+ 
+Major Surgical or Invasive Procedure:
+None
+
+ 
+History of Present Illness:
+___ with the complaint above. Synthetic record, no real patient.
+ 
+Past Medical History:
+Hypertension, hyperlipidemia.
+ 
+Social History:
+___
+Family History:
+___
+ 
+Physical Exam:
+Vitals stable. Synthetic exam.
+ 
+Pertinent Results:
+___ 05:50AM BLOOD WBC-6.6 Hgb-13.9 Hct-41.2 Plt-198
+___ 05:50AM BLOOD Creat-1.0 Na-139 K-4.1 Mg-2.0 Ca-9.3
+___ 03:20PM BLOOD WBC-6.7 Hgb-14.5 Hct-42.8 Plt-205.9
+___ 03:20PM BLOOD Creat-1.1 Na-144.6 K-4.2 Mg-2.1 Ca-9.4
+ 
+Brief Hospital Course:
+# Synthetic course. Treated and improved.
+ 
+Medications on Admission:
+1. Aspirin 81 mg PO DAILY
+
+ 
+Discharge Medications:
+1. Metoprolol Succinate XL 50 mg PO DAILY 
+RX *metoprolol succinate 50 mg 1 tablet(s) by mouth daily Disp #*30 Tablet Refills:*0
+2. Atorvastatin 40 mg PO QPM 
+3. Furosemide 20 mg PO DAILY
+ 
+Discharge Disposition:
+Home
+ 
+Discharge Diagnosis:
+Primary: Right-sided ischemic stroke
+Secondary: Atrial fibrillation, hypertension
+
+ 
+Discharge Condition:
+Mental Status: Clear and coherent.
+Level of Consciousness: Alert and interactive.
+Activity Status: Bedbound
+
+ 
+Discharge Instructions:
+Synthetic instructions.
+ 
+Followup Instructions:
+___
+"
+90000008-DS-8,90000008,80000008,DS,8,2150-01-01 00:00:00,2150-01-02 00:00:00," 
+Name:  ___                     Unit No:   ___
+ 
+Admission Date:  ___              Discharge Date:   ___
+ 
+Date of Birth:  ___             Sex:   ___
+ 
+Service: MEDICINE
+ 
+Allergies: 
+No Known Allergies / Adverse Drug Reactions
+ 
+Attending: ___
+ 
+Chief Complaint:
+Shoulder pain
+ 
+Major Surgical or Invasive Procedure:
+None
+
+ 
+History of Present Illness:
+___ with the complaint above. Synthetic record, no real patient.
+ 
+Past Medical History:
+Hypertension, hyperlipidemia.
+ 
+Social History:
+___
+Family History:
+___
+ 
+Physical Exam:
+Vitals stable. Synthetic exam.
+ 
+Pertinent Results:
+___ 07:15AM BLOOD WBC-8.2 RBC-4.11 Hgb-12.6 Hct-37.8 Plt-233
+___ 07:15AM BLOOD Glucose-96 UreaN-14 Creat-0.9 Na-140 K-3.8 Cl-104 HCO3-25 AnGap-14
+___ 04:30PM BLOOD WBC-8.3 RBC-4.2 Hgb-13.1 Hct-39.3 Plt-242.3
+___ 04:30PM BLOOD Glucose-99.8 UreaN-14.6 Creat-1 Na-145.6 K-3.9 Cl-108.2 HCO3-26 AnGap-14.6
+ 
+Brief Hospital Course:
+# Synthetic course. Treated and improved.
+ 
+Medications on Admission:
+1. Aspirin 81 mg PO DAILY
+
+ 
+Discharge Medications:
+1. Amoxicillin-Clavulanic Acid 875 mg PO Q12H
+2. Acetaminophen ___ mg PO Q6H:PRN pain
+ 
+Discharge Disposition:
+Home
+ 
+Discharge Diagnosis:
+Chronic left shoulder pain
+___
+Depression
+
+ 
+Discharge Condition:
+Mental Status: Clear and coherent.
+Level of Consciousness: Alert and interactive.
+Activity Status: Ambulatory - Independent
+
+ 
+Discharge Instructions:
+Synthetic instructions.
+ 
+Followup Instructions:
+___
+"
+90000009-DS-9,90000009,80000009,DS,9,2150-01-01 00:00:00,2150-01-02 00:00:00," 
+Name:  ___                     Unit No:   ___
+ 
+Admission Date:  ___              Discharge Date:   ___
+ 
+Date of Birth:  ___             Sex:   ___
+ 
+Service: MEDICINE
+ 
+Allergies: 
+No Known Allergies / Adverse Drug Reactions
+ 
+Attending: ___
+ 
+Chief Complaint:
+Epigastric pain
+ 
+Major Surgical or Invasive Procedure:
+None
+
+ 
+History of Present Illness:
+___ with the complaint above. Synthetic record, no real patient.
+ 
+Past Medical History:
+Hypertension, hyperlipidemia.
+ 
+Social History:
+___
+Family History:
+___
+ 
+Physical Exam:
+Vitals stable. Synthetic exam.
+ 
+Pertinent Results:
+___ 06:40AM BLOOD WBC-14.1* RBC-3.52* Hgb-10.1* Hct-30.4* Plt-402*
+___ 06:40AM BLOOD Glucose-188* UreaN-42* Creat-2.4* Na-133* K-5.1 Cl-99 HCO3-19* AnGap-19*
+___ 06:40AM BLOOD ALT(SGPT)-64* AST(SGOT)-71* TotBili-1.9*
+___ 05:10PM BLOOD WBC-14.7* RBC-3.6* Hgb-10.5* Hct-31.6* Plt-418.1*
+___ 05:10PM BLOOD Glucose-195.5* UreaN-43.7* Creat-2.5* Na-138.3* K-5.2 Cl-103 HCO3-19.8* AnGap-19.8*
+___ 05:10PM BLOOD ALT(SGPT)-66.6* AST(SGOT)-73.8* TotBili-2*
+ 
+Brief Hospital Course:
+# Synthetic course. Treated and improved.
+ 
+Medications on Admission:
+1. Aspirin 81 mg PO DAILY
+
+ 
+Discharge Medications:
+1. Amoxicillin-Clavulanic Acid 875 mg PO Q12H
+2. Acetaminophen ___ mg PO Q6H:PRN pain
+ 
+Discharge Disposition:
+Home
+ 
+Discharge Diagnosis:
+Acute pancreatitis
+Acute on chronic anemia
+Hypomagnesemia
+
+ 
+Discharge Condition:
+Mental Status: Clear and coherent.
+Level of Consciousness: Alert and interactive.
+Activity Status: Ambulatory - Independent
+
+ 
+Discharge Instructions:
+Synthetic instructions.
+ 
+Followup Instructions:
+___
+"
+90000010-DS-10,90000010,80000010,DS,10,2150-01-01 00:00:00,2150-01-02 00:00:00," 
+Name:  ___                     Unit No:   ___
+ 
+Admission Date:  ___              Discharge Date:   ___
+ 
+Date of Birth:  ___             Sex:   ___
+ 
+Service: MEDICINE
+ 
+Allergies: 
+No Known Allergies / Adverse Drug Reactions
+ 
+Attending: ___
+ 
+Chief Complaint:
+Bilateral leg swelling
+ 
+Major Surgical or Invasive Procedure:
+None
+
+ 
+History of Present Illness:
+___ with the complaint above. Synthetic record, no real patient.
+ 
+Past Medical History:
+Hypertension, hyperlipidemia.
+ 
+Social History:
+___
+Family History:
+___
+ 
+Physical Exam:
+Vitals stable. Synthetic exam.
+ 
+Pertinent Results:
+___ 05:50AM BLOOD WBC-6.6 Hgb-13.9 Hct-41.2 Plt-198
+___ 05:50AM BLOOD Creat-1.0 Na-139 K-4.1 Mg-2.0 Ca-9.3
+___ 03:20PM BLOOD WBC-6.7 Hgb-14.5 Hct-42.8 Plt-205.9
+___ 03:20PM BLOOD Creat-1.1 Na-144.6 K-4.2 Mg-2.1 Ca-9.4
+ 
+Brief Hospital Course:
+# Synthetic course. Treated and improved.
+ 
+Medications on Admission:
+1. Aspirin 81 mg PO DAILY
+
+ 
+Discharge Medications:
+1. Metoprolol Succinate XL 50 mg PO DAILY 
+RX *metoprolol succinate 50 mg 1 tablet(s) by mouth daily Disp #*30 Tablet Refills:*0
+2. Atorvastatin 40 mg PO QPM 
+3. Furosemide 20 mg PO DAILY
+ 
+Discharge Disposition:
+Home
+ 
+Discharge Diagnosis:
+BILATERAL LOWER EXTREMITY DEEP VEIN THROMBOSIS
+PULMONARY EMBOLISM
+OBESITY
+
+ 
+Discharge Condition:
+Mental Status: Clear and coherent.
+Level of Consciousness: Alert and interactive.
+Activity Status: Ambulatory - Independent
+
+ 
+Discharge Instructions:
+Synthetic instructions.
+ 
+Followup Instructions:
+___
+"
+90000011-DS-11,90000011,80000011,DS,11,2150-01-01 00:00:00,2150-01-02 00:00:00," 
+Name:  ___                     Unit No:   ___
+ 
+Admission Date:  ___              Discharge Date:   ___
+ 
+Date of Birth:  ___             Sex:   ___
+ 
+Service: MEDICINE
+ 
+Allergies: 
+No Known Allergies / Adverse Drug Reactions
+ 
+Attending: ___
+ 
+Chief Complaint:
+Dysuria
+ 
+Major Surgical or Invasive Procedure:
+None
+
+ 
+History of Present Illness:
+___ with the complaint above. Synthetic record, no real patient.
+ 
+Past Medical History:
+Hypertension, hyperlipidemia.
+ 
+Social History:
+___
+Family History:
+___
+ 
+Physical Exam:
+Vitals stable. Synthetic exam.
+ 
+Pertinent Results:
+___ 07:15AM BLOOD WBC-8.2 RBC-4.11 Hgb-12.6 Hct-37.8 Plt-233
+___ 07:15AM BLOOD Glucose-96 UreaN-14 Creat-0.9 Na-140 K-3.8 Cl-104 HCO3-25 AnGap-14
+___ 04:30PM BLOOD WBC-8.3 RBC-4.2 Hgb-13.1 Hct-39.3 Plt-242.3
+___ 04:30PM BLOOD Glucose-99.8 UreaN-14.6 Creat-1 Na-145.6 K-3.9 Cl-108.2 HCO3-26 AnGap-14.6
+ 
+Brief Hospital Course:
+# Synthetic course. Treated and improved.
+ 
+Medications on Admission:
+1. Aspirin 81 mg PO DAILY
+
+ 
+Discharge Medications:
+1. Amoxicillin-Clavulanic Acid 875 mg PO Q12H
+2. Acetaminophen ___ mg PO Q6H:PRN pain
+ 
+Discharge Disposition:
+Home
+ 
+Discharge Diagnosis:
+Urinary tract infection
+Dehydration
+
+ 
+Discharge Condition:
+Mental Status: Clear and coherent.
+Level of Consciousness: Alert and interactive.
+Activity Status: Ambulatory - Independent
+
+ 
+Discharge Instructions:
+Synthetic instructions.
+ 
+Followup Instructions:
+___
+"
+90000012-DS-12,90000012,80000012,DS,12,2150-01-01 00:00:00,2150-01-02 00:00:00," 
+Name:  ___                     Unit No:   ___
+ 
+Admission Date:  ___              Discharge Date:   ___
+ 
+Date of Birth:  ___             Sex:   ___
+ 
+Service: MEDICINE
+ 
+Allergies: 
+No Known Allergies / Adverse Drug Reactions
+ 
+Attending: ___
+ 
+Chief Complaint:
+Observation
+ 
+Major Surgical or Invasive Procedure:
+None
+
+ 
+History of Present Illness:
+___ with the complaint above. Synthetic record, no real patient.
+ 
+Past Medical History:
+Hypertension, hyperlipidemia.
+ 
+Social History:
+___
+Family History:
+___
+ 
+Physical Exam:
+Vitals stable. Synthetic exam.
+ 
+Pertinent Results:
+___ 07:15AM BLOOD WBC-8.2 RBC-4.11 Hgb-12.6 Hct-37.8 Plt-233
+___ 07:15AM BLOOD Glucose-96 UreaN-14 Creat-0.9 Na-140 K-3.8 Cl-104 HCO3-25 AnGap-14
+___ 04:30PM BLOOD WBC-8.3 RBC-4.2 Hgb-13.1 Hct-39.3 Plt-242.3
+___ 04:30PM BLOOD Glucose-99.8 UreaN-14.6 Creat-1 Na-145.6 K-3.9 Cl-108.2 HCO3-26 AnGap-14.6
+ 
+Brief Hospital Course:
+# Synthetic course. Treated and improved.
+ 
+Medications on Admission:
+1. Aspirin 81 mg PO DAILY
+
+ 
+Discharge Medications:
+1. Amoxicillin-Clavulanic Acid 875 mg PO Q12H
+2. Acetaminophen ___ mg PO Q6H:PRN pain
+ 
+Discharge Disposition:
+Home
+ 
+
+ 
+Discharge Condition:
+Mental Status: Clear and coherent.
+Level of Consciousness: Alert and interactive.
+Activity Status: Ambulatory - Independent
+
+ 
+Discharge Instructions:
+Synthetic instructions.
+ 
+Followup Instructions:
+___
+"

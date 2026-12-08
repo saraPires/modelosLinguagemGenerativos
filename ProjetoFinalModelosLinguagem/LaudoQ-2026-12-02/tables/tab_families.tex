@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{As seis fam\'ilias de verificador comparadas. As cinco primeiras s\~ao livres de modelo.}
+\label{tab:families}
+\small
+\begin{tabular}{p{2.6cm}p{5.4cm}cr}
+\toprule
+Fam\'ilia & Sinal & Usa evid\^encia & Custo por nota \\
+\midrule
+Determin\'istica & features de superf\'icie do item & n\~ao & $\sim$1 ms \\
+Concord\^ancia lab. & 12 regras sobre os exames da nota & sim & $\sim$1 ms \\
+Especificidade CID & profundidade do c\'odigo ICD-10-CM & n\~ao & $\sim$1 ms \\
+L\'exica (TF-IDF) & cosseno diagn\'ostico $\times$ evid\^encia & sim & $\sim$1 ms \\
+Modificadores & confronto de lado e tempo & sim & $\sim$1 ms \\
+Juiz LLM & modelo aberto local, sa\'ida estruturada & sim & 19--50 s \\
+\bottomrule
+\end{tabular}
+\end{table}

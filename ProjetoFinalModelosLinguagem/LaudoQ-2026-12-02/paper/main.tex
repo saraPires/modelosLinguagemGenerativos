@@ -1,0 +1,549 @@
+\documentclass[12pt]{article}
+\usepackage{sbc-template}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{graphicx,url}
+\usepackage{booktabs}
+\usepackage{amsmath}
+
+\sloppy
+
+\title{Inversões de modificador clínico: uma classe de defeito que modelos de
+       linguagem abertos não detectam melhor que uma regra}
+
+\author{Rodrigo Madera\inst{1}, Sara Regina\inst{1}, Tiago Carvalho\inst{1}}
+\address{Programa de Pós-Graduação em Computação Aplicada\\
+  Universidade Presbiteriana Mackenzie -- São Paulo, SP\\
+  \email{rodrigo.madera@gmail.com}}
+
+\begin{document}
+\maketitle
+
+\begin{resumo}
+  A avaliação automática da qualidade de laudos médicos pressupõe que os defeitos
+  relevantes sejam detectáveis. Este trabalho constrói um \emph{benchmark por injeção
+  de defeitos} sobre 329.877 resumos de alta do MIMIC-IV-Note e mede, por classe de
+  defeito, o que cada família de verificador enxerga. O resultado central é negativo e
+  específico: inversões de modificador clínico --- trocar esquerda por direita, agudo
+  por crônico --- afetam 18,1\% e 31,4\% das notas e passam por seis famílias de
+  verificador praticamente sem sinal, incluindo um juiz LLM médico de 27B com saída
+  estruturada e citação verbatim verificada em 100\% das reivindicações. Uma regra
+  determinística de 60 linhas iguala o LLM nesse eixo a 1/20.000 do custo, e a
+  comparação pareada com $n\approx200$ limita qualquer diferença entre eles a menos
+  de $0{,}05$ de AUROC. O
+  único efeito significativo encontrado é o do \emph{prompt}: reformular a tarefa para
+  confrontar explicitamente o modificador melhora o juiz em $+0{,}065$
+  $[+0{,}018;+0{,}115]$ a custo computacional zero. Uma sonda de transferência mostra que, aplicado a texto em
+  português sem portar o léxico, o verificador não degrada --- silencia, com a
+  fração de itens verificáveis caindo a 2\%. Todo o pipeline usa apenas modelos e
+  recursos abertos, executa localmente e nunca envia texto clínico a serviços
+  externos.
+\end{resumo}
+
+\begin{abstract}
+  Automatic assessment of clinical report quality presupposes that the relevant defects
+  are detectable. We build a \emph{defect-injection benchmark} over 329{,}877 MIMIC-IV-Note
+  discharge summaries and measure, per defect class, what each checker family actually
+  sees. The central result is negative and specific: clinical modifier inversions ---
+  swapping left for right, acute for chronic --- affect 18.1\% and 31.4\% of notes and
+  pass through six checker families with almost no signal, including a 27B medical LLM
+  judge with grammar-constrained output and verbatim citations verified in 100\% of its
+  support claims. A 60-line deterministic rule matches the LLM on that axis at 1/20{,}000
+  of the cost, and a paired comparison at $n\approx200$ bounds any difference between
+  them below $0.05$ AUROC. The only significant effect we find is the \emph{prompt}: reframing the
+  task to explicitly confront the modifier improves the judge by $+0.065$
+  $[+0.018, +0.115]$ at zero additional compute. A transfer probe shows that, applied to Portuguese text without
+  porting its lexicon, the checker does not degrade --- it goes silent, with the
+  share of checkable items falling to 2\%. The whole pipeline uses only open models
+  and resources, runs locally, and never sends clinical text to external services.
+\end{abstract}
+
+% =====================================================================
+\section{Introdução}
+
+A dupla leitura de laudos é cara e lenta, e a promessa de triagem automática por
+modelos de linguagem é atraente por isso: se um modelo aberto puder sinalizar os
+laudos que merecem revisão humana, a revisão passa a ser alocada onde rende. A
+literatura recente sobre avaliação de documentação clínica por modelos
+\cite{croxford2025pdsqi} trata, em geral, da pergunta ``qual modelo avalia
+melhor''.
+
+Este trabalho sustenta que existe uma pergunta anterior, e que ignorá-la torna a
+primeira mal posta: \textbf{este defeito é sequer detectável?} Uma comparação de
+modelos sobre uma classe de defeito que nenhum deles enxerga mede apenas ruído,
+e o ranking resultante é um artefato do ruído.
+
+Responder à pergunta anterior exige contraste rotulado, que o corpus não oferece:
+73,5\% dos resumos de alta do MIMIC-IV-Note têm todas as onze seções centrais, e
+a cauda natural de laudos ruins é fina demais para sustentar inferência por eixo.
+Construímos então um \emph{benchmark por injeção de defeitos} --- catorze
+operadores determinísticos e dois controles negativos --- e medimos, classe a
+classe, o que seis famílias de verificador efetivamente enxergam.
+
+O resultado central é negativo e específico. \textbf{Inversões de modificador
+clínico} --- trocar esquerda por direita, agudo por crônico --- atravessam as
+seis famílias com AUROC entre 0,50 e 0,68. São defeitos de consequência
+assimétrica: lateralidade é o eixo sobre o qual se definem os eventos de
+cirurgia em sítio errado, e a distinção entre quadro agudo e crônico governa
+conduta e urgência. Um erro de ortografia num diagnóstico é constrangedor; um
+erro de lado é operável. E são frequentes --- 18,1\% e 31,4\% das notas carregam
+o modificador passível de inversão. A classe de defeito mais perigosa é a menos
+detectável. Um juiz médico de 27B com saída estruturada por gramática e citação
+literal verificada em \textbf{100\%} das reivindicações não a detecta melhor que
+sessenta linhas de expressão regular, e 2,6$\times$ mais parâmetros não mudam
+isso.
+
+Três achados secundários delimitam o que a abordagem sustenta. O \emph{prompt}
+produz o único ganho significativo observado, a custo computacional zero. Uma
+métrica de especificidade pode ser fraudada: acrescentar um diagnóstico
+específico e falso \emph{eleva} o escore. E um efeito de especialização que
+parecia significativo em amostra pequena desapareceu ao ser reavaliado com $n$
+quase quadruplicado --- episódio que relatamos na Seção~\ref{sec:resultados}
+por ilustrar o risco de ler um intervalo que mal exclui zero.
+
+\paragraph{Contribuições.} (i) Um \emph{benchmark por injeção de defeitos} para
+qualidade de documentação diagnóstica, com catorze operadores determinísticos e
+dois controles negativos, que mede detectabilidade por classe em vez de ranquear
+modelos; (ii) a demonstração de que inversões de modificador clínico são uma
+classe que nenhuma das seis famílias testadas detecta de forma útil, com o
+mecanismo da falha identificado e não apenas o número; (iii) um verificador
+determinístico de sessenta linhas que iguala um modelo de 27B nesse eixo, com o
+limite superior da diferença medido em $0{,}05$ de AUROC; (iv) três resultados
+que delimitam a validade do próprio instrumento --- uma métrica que se move na
+direção errada sob injeção, dois embedders abertos que discordam de capítulo em
+um terço dos itens, e uma retratação de efeito que não sobreviveu ao aumento de
+amostra.
+
+Todo o pipeline usa apenas modelos e recursos abertos e executa localmente. Isso
+não é limitação de recursos: o acordo de uso do MIMIC-IV-Note restringe o envio
+do texto a serviços de terceiros, de modo que a execução local é o tratamento
+correto do dado antes de ser exigência da disciplina.
+
+% =====================================================================
+\section{Referencial Teórico}
+
+\paragraph{Instrumentos validados.} O PDQI-9 \cite{stetson2012pdqi} é a
+referência para qualidade de notas clínicas, com consistência interna
+estabelecida sobre resumos de alta. Sua adaptação para a era dos modelos de
+linguagem, o PDSQI-9 \cite{croxford2025pdsqi}, reporta concordância entre sete
+médicos da ordem de $\alpha = 0{,}575$ (Krippendorff) e $\alpha = 0{,}879$
+(Cronbach). Adaptar um instrumento validado em vez de inventar uma rubrica é a
+forma mais barata de validade de construto disponível, e os valores publicados
+servem de referência para qualquer concordância que se venha a medir.
+
+\paragraph{Corpus.} O MIMIC-IV-Note \cite{johnson2023mimicivnote} disponibiliza
+notas clínicas desidentificadas associadas ao MIMIC-IV \cite{johnson2023mimiciv},
+sob acordo de uso credenciado que proíbe redistribuição.
+
+\paragraph{Viés em juízes automáticos.} Modelos usados como avaliadores exibem
+viés de posição, de tamanho de resposta e de leniência, o que torna
+indispensável incluir controles que não devem mover o escore. Maior concordância
+\emph{entre} juízes não é evidência de validade: juízes podem convergir em um
+desalinhamento compartilhado.
+
+\paragraph{Ancoragem terminológica.} Mapear texto livre a vocabulários
+controlados por recuperação densa é prática corrente, e há evidência de que
+embedders generalistas superam os especializados em busca semântica clínica de
+contexto curto \cite{excoffier2024generalist} --- resultado que a
+Seção~\ref{sec:resultados} corrobora de forma indireta e incômoda. UMLS e SNOMED
+CT são gratuitos mas licenciados; as descrições do ICD-10-CM do CMS
+\cite{cms2026icd10cm} são domínio público, e é essa a distinção que importa sob
+uma restrição de recursos abertos.
+
+\paragraph{Inferência sobre concordância e discriminação.} Com marginais
+extremas --- 95,9\% das notas têm seção de diagnóstico --- o $\kappa$ de Cohen
+colapsa mesmo sob concordância bruta alta, o paradoxo do $\kappa$
+\cite{feinstein1990paradox}; o AC1 de Gwet \cite{gwet2008ac1} é robusto nessa
+faixa. Para comparar discriminação entre dois verificadores que pontuam os
+\emph{mesmos} casos, a comparação válida é a da diferença pareada
+\cite{delong1988auroc}, não a justaposição de intervalos de confiança.
+
+% =====================================================================
+\section{Metodologia}
+
+O desenho responde a uma pergunta anterior à de ``qual modelo avalia melhor'':
+\emph{este defeito é detectável?} A resposta muda o que vale a pena medir, e
+obtê-la exige contraste rotulado que o corpus não oferece naturalmente.
+
+\subsection{Dados e procedência}
+
+O corpus é o \texttt{discharge.csv} do MIMIC-IV-Note v2.2
+\cite{johnson2023mimicivnote}, resumos de alta desidentificados. O arquivo
+utilizado é uma recuperação byte-a-byte de uma cópia com fluxo \emph{deflate}
+corrompido; a Tabela~\ref{tab:dataset} traz os parâmetros resultantes, medidos
+sobre todas as notas e não estimados por amostra. Cerca de 1.900 registros são
+irrecuperáveis, e a fronteira entre a região íntegra e a ressincronizada é um
+offset de byte conhecido, o que permite carregar cada nota com um rótulo de
+procedência e testar equivalência entre as regiões em vez de pressupô-la.
+
+Toda informação pessoal foi substituída por \texttt{\_\_\_} na origem, com
+mediana de 51 ocorrências por nota. Isso torna duas das dimensões de qualidade
+sugeridas --- identificação do paciente e datas --- estruturalmente
+inacessíveis, o que é declarado em vez de contornado.
+
+\subsection{Segmentação e extração de itens}
+
+A seção de diagnóstico não tem formato fixo: convivem marcadores \texttt{-} e
+\texttt{\#}, listas numeradas, réguas de sublinhado, subcabeçalhos
+\emph{Primary}/\emph{Secondary}, linhas quebradas em 65 colunas e prosa corrida.
+O segmentador ancora no cabeçalho literal e corta no próximo cabeçalho
+\textbf{conhecido} de uma lista canônica. A alternativa aparente --- um padrão
+genérico do tipo \verb|^[A-Z].*:| --- quebra em subcabeçalhos internos e relata
+27\% de seções vazias onde a taxa verdadeira é 0\%. A Tabela~\ref{tab:parse}
+reporta a qualidade do instrumento, incluindo a taxa de vazamento de
+subcabeçalho, que é o teste de regressão direto da lógica de atribuição.
+
+Uma decisão é declarada por ser consequente: \textbf{não se divide em vírgulas}.
+\emph{Carotid Stenosis, HTN} são dois itens, mas \emph{Chronic kidney disease,
+stage \_\_\_} é um só. Dividir estilhaçaria exatamente os itens específicos, que
+são os que a métrica de especificidade precisa intactos. O custo é
+sub-segmentação, medido adiante na camada de codificação.
+
+\subsection{Famílias de verificador}
+
+Seis famílias, descritas na Tabela~\ref{tab:families}: cinco livres de modelo e
+um juiz baseado em modelo de linguagem aberto. Três recursos estruturados foram
+extraídos do texto livre e não constam do esquema publicado: a seção de
+resultados é uma \emph{tabela} de exames com marca de anormalidade em 36,5\% das
+tuplas; o campo de estado funcional é vocabulário ordinal fechado cujas cinco
+primeiras formas cobrem 98,2\%; e 1,4\% das notas contêm códigos CID escritos
+pelo clínico. O primeiro é o que torna determinística a injeção de contradição
+laboratorial.
+
+A camada de codificação usa as descrições do ICD-10-CM do CMS
+\cite{cms2026icd10cm}, de domínio público. Recursos derivados do UMLS ou do
+SNOMED CT foram deliberadamente evitados: são gratuitos, não abertos, e
+redistribuir um artefato deles violaria a licença --- distinção que importa sob
+a restrição de recursos abertos. O comprimento do código é a escada de
+especificidade, sem modelagem adicional.
+
+\subsection{Injeção de defeitos}
+
+Sem contraste rotulado não há como medir detectabilidade, e a cauda natural de
+laudos ruins é fina demais: 73,5\% das notas têm todas as onze seções centrais.
+A Tabela~\ref{tab:operators} lista catorze operadores determinísticos sobre
+quatro eixos, mais dois controles negativos cujo escore \emph{não deve} se
+mover.
+
+Uma regra é inegociável: \textbf{o texto degradado nunca é escrito por um modelo
+de linguagem}. Se fosse, o juiz poderia estar detectando estilo de máquina em
+vez do defeito, e todo AUROC do trabalho ficaria sem interpretação. Todos os
+operadores são regra mais léxico curado.
+
+Para os eixos de inversão de modificador, a amostragem é \textbf{proposital}:
+apenas notas que já portam o modificador a ser invertido entram na amostra. Em
+amostra aleatória a elegibilidade é de 18,1\% e 31,4\%, o que rende pares demais
+poucos para inferência; a seleção proposital leva a elegibilidade a 100\% e
+quintuplica o $n$ com o mesmo orçamento de inferência.
+
+\subsection{O pacote de evidência do juiz}
+
+O juiz não recebe a nota inteira, e sim um pacote com queixa principal,
+cabeçalhos de problema do curso hospitalar, \emph{apenas} as tuplas de exame
+marcadas como anormais e os nomes dos medicamentos de alta --- compressão de
+23$\times$. É simultaneamente decisão de validade e de custo: remove o
+confundidor de tamanho na origem e força raciocínio sobre evidência curada. A
+seção de diagnóstico está ausente por construção, de modo que não há vazamento
+pelo próprio prompt.
+
+Permanece uma ameaça medida: 46,4\% das notas reenunciam os diagnósticos como
+cabeçalhos no curso hospitalar, o que permitiria ao juiz casar cadeias em vez de
+raciocinar. Os números de manchete são, por isso, os dos operadores imunes a
+esse atalho.
+
+Cada veredito exige citação \textbf{literal} do pacote, verificada em Python por
+casamento exato de subcadeia. A taxa de ancoragem sai de graça e discrimina um
+juiz que raciocina de um que alucina.
+
+\subsection{Métricas e inferência}
+
+A métrica primária é o AUROC de \emph{original} $>$ \emph{degradado} em pares
+casados pela mesma nota, com intervalo bootstrap de 95\% reamostrando notas. O
+valor 0,50 é o neutro: abaixo dele a métrica se move na direção errada, o que é
+mais informativo que a cegueira, pois nomeia o mecanismo da falha. Reporta-se
+também a sensibilidade a especificidade fixa de 0,90, porque para um instrumento
+de triagem o ponto de operação importa mais que a área.
+
+Para comparar dois verificadores, \textbf{compara-se a diferença pareada, não
+dois intervalos sobrepostos}. Os verificadores pontuam as mesmas notas, de modo
+que o IC bootstrap da diferença é o teste correto \cite{delong1988auroc};
+justapor intervalos que se sobrepõem levaria a afirmações que os dados não
+sustentam, como se verificou na prática durante este trabalho.
+
+% =====================================================================
+\section{Resultados}
+\label{sec:resultados}
+
+\subsection{O que cada família enxerga}
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_auroc_heatmap.pdf}
+\caption{AUROC por classe de defeito e família, severidade leve. Cada defeito é
+visto por essencialmente uma família; as duas linhas de controle negativo são
+visualmente inertes; as linhas de inversão de modificador são pálidas em toda a
+largura. Vermelho indica métrica que se move na direção errada, não apenas
+fraca.}
+\label{fig:heatmap}
+\end{figure}
+
+A Figura~\ref{fig:heatmap} contém o argumento central em uma imagem. Três
+leituras.
+
+\textbf{Os controles negativos valem 0,500 em todas as famílias.} Permutar a
+ordem dos itens ou alterar o espaçamento não move escore algum, com intervalo
+degenerado em $[0{,}50; 0{,}50]$. Sem eles, um AUROC positivo seria ambíguo
+entre detectar o defeito e reagir à perturbação que o acompanha --- e a
+literatura de juiz automático raramente os reporta. Aqui eles também delimitam
+o que o resultado nulo significa: as famílias \emph{conseguem} ficar exatamente
+em 0,500 quando nada deveria mudar, de modo que o 0,50 nas linhas de inversão
+mede cegueira ao defeito, e não ruído do instrumento.
+
+\textbf{As famílias são complementares, não redundantes.} Cada classe de defeito
+é detectada por essencialmente uma família: contradição laboratorial somente
+pela concordância de exames (0,99), substituição não relacionada somente pela
+léxica, degradação de linguagem e contaminação de tipo somente pela
+determinística. Nenhuma família é dominada por outra, e nenhuma domina.
+
+A implicação é prática e vai contra o enquadramento usual: \textbf{a pergunta
+não é qual verificador escolher, e sim quais combinar}. Um sistema de triagem
+construído sobre o melhor verificador isolado --- qualquer que seja ele --- deixa
+passar classes inteiras de defeito, e o faz silenciosamente, porque um AUROC de
+0,50 numa classe não se distingue, no painel, da ausência de defeitos daquela
+classe. A escolha de arquitetura que os dados sustentam é um conjunto de
+verificadores baratos e especializados, com o modelo de linguagem reservado às
+classes em que algum deles comprovadamente acrescente.
+
+\textbf{Uma métrica se move na direção errada.} A especificidade codificada dá
+0,43 em contradição laboratorial --- abaixo do azar. O mecanismo é específico: um
+diagnóstico injetado como \emph{Hyperkalemia} ancora num código específico e
+faturável e \emph{eleva} a especificidade média, embora os exames da própria nota
+o refutem. Um escore de especificidade pode ser fraudado acrescentando um
+diagnóstico específico e errado. A agregação pelo elo mais fraco corrige essa
+inversão e cria outra em remoção de itens, porque remover pode remover o pior
+item. Nenhuma agregação domina, o que é razão suficiente para o artigo reportar
+as dimensões separadamente em vez de um índice composto.
+
+\input{../tables/tab_auroc.tex}
+
+\subsection{Inversões de modificador}
+
+As duas linhas inferiores da Figura~\ref{fig:heatmap} são o resultado do
+trabalho. Inverter esquerda por direita ou agudo por crônico --- defeitos que
+afetam 18,1\% e 31,4\% das notas e que têm consequência clínica direta ---
+produz AUROC entre 0,50 e 0,63 em todas as famílias na severidade leve da
+Figura~\ref{fig:heatmap}, e no máximo 0,68 em qualquer condição medida. A classe
+de defeito mais perigosa é a menos detectável.
+
+\input{../tables/tab_modifier.tex}
+
+\subsection{Juiz: prompt, especialização e escala}
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_paired_forest.pdf}
+\caption{Diferenças pareadas de AUROC nas mesmas notas, com IC bootstrap de
+95\%. Marcador cheio indica intervalo que exclui zero.}
+\label{fig:forest}
+\end{figure}
+
+O juiz obteve ancoragem verbatim em \textbf{100\%} das reivindicações de
+sustentação --- não alucinou --- e ainda assim ficou próximo do azar nos eixos de
+inversão. Isso torna o diagnóstico da falha preciso em vez de vago: o modelo tem
+a evidência em mão e não a confronta com o modificador. O trecho
+\emph{``right flank bruising and pain''} sustenta igualmente um hematoma à
+direita e um à esquerda, porque a comparação nunca é feita.
+
+A Figura~\ref{fig:forest} mostra o que decorre disso. Reformular a tarefa para
+que o confronto do modificador seja o objeto da pergunta produz o \emph{único
+efeito significativo de todo o experimento}: $+0{,}065$
+$[+0{,}018; +0{,}115]$ em acuidade, a custo computacional zero --- mesmo modelo,
+mesma quantização, mesmo número de chamadas. Nenhuma configuração de juiz, porém,
+se distingue da regra determinística: os quatro intervalos de diferença contra
+ela cruzam zero.
+
+\input{../tables/tab_judge.tex}
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_power_retraction.pdf}
+\caption{Os seis contrastes pareados antes e depois da ampliação da amostra. O
+efeito significativo em $n \approx 55$ desaparece em $n \approx 200$, e todos os
+intervalos encolhem: o resultado nulo deixa de ser ignorância e vira medida.}
+\label{fig:power}
+\end{figure}
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_cost_vs_detection.pdf}
+\caption{Custo por nota contra melhor AUROC no eixo de inversão de modificador.}
+\label{fig:cost}
+\end{figure}
+
+A Figura~\ref{fig:cost} resume a economia do problema: quatro ordens de magnitude
+de custo por nota não compram detecção neste eixo.
+
+\paragraph{Especialização e escala.} Três modelos sobre as mesmas notas, com o
+controle limpo por construção: \texttt{gemma3:27b-q8} é o próprio modelo-base do
+qual o \texttt{medgemma:27b-q8} \cite{sellergren2025medgemma} foi pós-treinado, na
+mesma quantização e no mesmo tamanho, de modo que a diferença entre eles isola
+apenas o pós-treino médico. O terceiro braço é o
+\texttt{openbiollm:70b-q4km} \cite{pal2024openbiollm}, com 2,6$\times$ os
+parâmetros.
+
+Escala não move nada. As quatro comparações entre o modelo de 70B e os de 27B
+cruzam zero em ambos os eixos, e duas apontam para baixo, a 2,6$\times$ o número
+de parâmetros e 1,7$\times$ o custo por chamada.
+
+\paragraph{Potência, e uma retratação.} Em $n \approx 55$ por eixo, o pós-treino
+médico parecia \emph{degradar} significativamente a lateralidade: $-0{,}083$
+$[-0{,}155; -0{,}016]$. Elevamos a amostra a $n \approx 200$ por eixo --- 1.720
+chamadas, 5,0\,h --- e \textbf{o efeito não sobreviveu}: $-0{,}026$
+$[-0{,}060; +0{,}007]$, um terço do tamanho, com intervalo cruzando zero. Na
+acuidade ele praticamente desapareceu ($+0{,}040 \rightarrow +0{,}005$). Era
+inflação de amostra pequena, e relatamos o episódio porque um intervalo que mal
+exclui zero em $n{=}54$ merece desconfiança, não manchete.
+
+A Figura~\ref{fig:power} mostra o efeito da potência sobre os seis contrastes.
+O ganho é transformar seis resultados nulos de ignorância em medida.
+Antes, ``não distinguível'' significava meia-largura de cerca de $0{,}09$, isto é,
+incapacidade de enxergar um efeito moderado. Agora as meias-larguras ficam entre
+$0{,}021$ e $0{,}048$, e a afirmação passa a ser substantiva: \textbf{se existe
+diferença entre um modelo aberto de 27B e sessenta linhas de expressão regular
+nesta tarefa, ela é menor que cerca de $0{,}05$ de AUROC}. Em lateralidade a
+regra fica à frente ($0{,}637$ contra $0{,}632$ e $0{,}605$); em acuidade os
+modelos ficam ($0{,}618$ e $0{,}623$ contra $0{,}594$); ambos dentro do ruído.
+
+\subsection{Transferência para o português}
+
+O verificador determinístico é feito de expressões regulares em inglês, de modo
+que sua transferência é literalmente mensurável. Traduzimos 200 notas com
+\texttt{opus-mt-en-ROMANCE} (Apache-2.0, escolhido sobre o NLLB-200, que é
+CC-BY-NC) e aplicamos o verificador em três condições sobre as mesmas notas.
+
+\input{../tables/tab_pt_transfer.tex}
+
+\textbf{Sem portar o léxico, o instrumento não degrada: silencia.} A fração de
+itens confrontáveis cai de 92\% para 2\% em lateralidade e de 88\% para 0\% em
+acuidade, com AUROC exatamente $0{,}500$. Para quem aplicasse o verificador a
+laudos em português sem adaptá-lo, o resultado não seria ``pior'': seria
+silêncio indistinguível de ausência de defeito --- o modo de falha mais
+perigoso num instrumento de triagem.
+
+Portado, recupera, e em lateralidade \emph{ultrapassa} o original: $0{,}722$
+contra $0{,}613$, com sensibilidade de $0{,}39$ a especificidade $0{,}90$, o
+melhor ponto de operação de todo o trabalho. A explicação plausível é
+gramatical --- o português marca lateralidade com adjetivo flexionado, enquanto
+o inglês \emph{right} é ambíguo entre lado e correção, de modo que a tradução
+desambigua. Acuidade recupera apenas parcialmente ($0{,}573$), o que torna a
+transferência específica do eixo.
+
+A ressalva limita a leitura: trata-se de texto inglês traduzido por máquina, não
+de redação clínica nativa em português. A sonda mede o custo da língua sobre o
+instrumento, mantida a fonte constante, e não o desempenho sobre laudos
+brasileiros reais.
+
+\subsection{Sensibilidade do instrumento}
+
+\input{../tables/tab_embedder.tex}
+\input{../tables/tab_agreement.tex}
+
+Dois embedders abertos e defensáveis, sobre os mesmos 287.621 itens, concordam no
+código exato em 27,0\% dos casos e no capítulo em 65,4\%. O encoder biomédico é
+claramente superior em terminologia --- corrige \emph{hyperthroidism} de
+hiperparatireoidismo para tireotoxicose --- e claramente inferior num erro de
+digitação comum, que passa a ancorar numa infecção neonatal.
+
+A consequência é metodológica. A variância atribuível à escolha de embedder é da
+ordem da variância que se pretende medir, de modo que reportar os números de um
+único modelo como ``a'' especificidade seria enganoso; a camada aparece aqui como
+análise de sensibilidade. As \emph{taxas} agregadas, por outro lado, são estáveis
+entre os dois (6,8\% contra 6,6\% no capítulo de sintomas), ainda que a
+atribuição por item não seja --- distinção que delimita o que a camada sustenta.
+
+% =====================================================================
+\section{Conclusão}
+
+Antes de perguntar qual modelo avalia melhor um laudo, convém verificar se o
+defeito que se quer pegar é detectável. Para inversões de modificador clínico a
+resposta medida é: quase não é. Seis famílias de verificador, três modelos
+abertos de 27B e 70B, dois \emph{prompts} e uma regra determinística produzem
+AUROC entre 0,50 e 0,68 sobre uma classe de defeito que afeta de um quinto a um
+terço das notas e que troca o lado do corpo ou o tempo da doença.
+
+O diagnóstico da falha é preciso, e não vago. O juiz obteve ancoragem literal em
+100\% das reivindicações de sustentação: tem a evidência em mão e não a
+confronta com o modificador. É por isso que o único ganho significativo veio de
+reformular a pergunta, e não de trocar o modelo --- e por isso uma regra de
+sessenta linhas que faz exatamente esse confronto iguala um modelo de 27B a uma
+fração do custo.
+
+Um corolário prático emerge da sonda de transferência. Verificadores
+determinísticos são específicos de língua, e a consequência de ignorar isso não
+é desempenho pior: é \emph{silêncio}. Aplicado a texto em português sem portar o
+léxico, o verificador deixa de encontrar o que confrontar em 98\% dos itens de
+lateralidade e em 100\% dos de acuidade, devolvendo AUROC de exatamente $0{,}500$ --- indistinguível, para quem lê o painel,
+de uma coleção de laudos sem defeito. Portado, não só recupera como supera o
+original em lateralidade, provavelmente porque o português marca o lado com
+adjetivo flexionado enquanto o inglês \emph{right} é ambíguo. Um instrumento
+desses precisa falhar de forma ruidosa, e o nosso, como escrito, falharia em
+silêncio.
+
+\paragraph{Limitações.} Não há códigos faturados como \emph{gold}, de modo que
+a camada de codificação não pode ter a acurácia estimada, e dois embedders
+abertos discordam do capítulo em 34,6\% dos itens. O corpus é de centro único e em inglês; a sonda de
+transferência mede o custo da língua sobre o instrumento com a fonte mantida
+constante, mas trata de texto traduzido por máquina, não de redação clínica
+nativa em português, de modo que o segundo salto --- até laudos brasileiros
+reais, com seu registro e suas abreviaturas --- permanece não medido. Não houve
+calibração contra anotação clínica, apenas contra verdade-base sintética.
+O segmentador é verificado por regressão --- vazamento de subcabeçalho em
+0,0000\% sobre 8.000 notas --- e não contra um conjunto marcado à mão, de modo
+que medimos sua \emph{consistência} e não sua \emph{acurácia} de fronteira; como
+todos os números por item dependem dele, esse erro não quantificado propaga-se
+para todas as taxas item a item. Duas
+das dimensões de qualidade sugeridas --- identificação do paciente e datas ---
+são estruturalmente inacessíveis num corpus desidentificado. Um efeito de
+especialização reportado em amostra menor não se sustentou ao ser reavaliado com
+$n$ quase quadruplicado, episódio que registramos por ser instrutivo.
+
+\paragraph{Trabalho futuro, com números.} Um conjunto-ouro de 300 seções
+marcadas à mão --- 150 aleatórias e 150 das faixas difíceis --- daria o F1 de
+fronteira do segmentador e, re-pontuando essas seções a partir da marcação
+manual, o erro de medição que ele induz no composto; é cerca de um dia de
+trabalho e converte ``o parser é heurístico'' em um intervalo.
+Credenciamento junto ao PhysioNet daria o \emph{gold} de código faturado e
+tornaria arbitrável a discordância entre embedders. O corpus de radiologia, cuja
+estrutura separa achados de impressão, oferece um teste de nexo causal mais
+limpo que resumos de alta. E a direção que os próprios resultados apontam é a
+oposta da que motivou o trabalho: para esta classe de defeito, a verificação
+determinística de modificadores merece ser desenvolvida antes de modelos
+maiores.
+
+\paragraph{Recomendação.} Para quem for construir triagem de laudos hoje, três
+consequências são acionáveis. Primeiro, medir detectabilidade por classe de
+defeito \emph{antes} de comparar modelos, porque um ranking sobre uma classe
+invisível ordena ruído. Segundo, compor verificadores baratos em vez de eleger
+um: as famílias são complementares e nenhuma domina. Terceiro, exigir que o
+sistema falhe de forma ruidosa --- um verificador fora de sua língua, ou fora de
+sua classe de defeito, devolve silêncio, e silêncio é indistinguível de
+qualidade num painel de triagem.
+
+% =====================================================================
+\bibliographystyle{sbc}
+\bibliography{refs}
+
+% =====================================================================
+\section*{Declaração do uso de IA}
+
+Assistentes baseados em modelos de linguagem foram usados na implementação do
+pipeline, na curadoria dos léxicos de modificadores e abreviaturas, e na redação
+deste texto. O desenho experimental, as decisões metodológicas, a direção
+editorial e a verificação de cada número reportado são de responsabilidade dos
+autores. Todos os números deste artigo são gerados por código a partir dos
+artefatos medidos, sem transcrição manual, e o repositório contém o caderno de
+pesquisa com a procedência de cada medida, incluindo os erros cometidos no
+percurso e suas correções.
+
+\end{document}

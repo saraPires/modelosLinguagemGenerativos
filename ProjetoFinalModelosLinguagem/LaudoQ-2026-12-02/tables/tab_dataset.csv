@@ -1,0 +1,12 @@
+Propriedade,Valor
+Registros,329.877
+Registros malformados,0
+note\_id duplicados,0
+Sujeitos distintos,145.071
+hadm\_id presente,"100,000\%"
+Caracteres de texto,3.480.594.187
+Caracteres por nota (média),10.551
+Quartis de tamanho,7.462 / 9.848 / 12.832
+Regi\~ao \texttt{clean\_prefix},312.214
+Regi\~ao \texttt{resync\_tail},17.663
+Registros perdidos na recupera\c{c}\~ao,$\approx$1.900

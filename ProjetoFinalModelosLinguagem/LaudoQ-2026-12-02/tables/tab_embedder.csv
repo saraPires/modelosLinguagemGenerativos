@@ -1,0 +1,8 @@
+M\'etrica,MiniLM,PubMedBERT,$\Delta$
+Casa em c\'odigo \emph{unspecified},"27,9\%","11,2\%","$-16{,}7$ pp"
+Casa em c\'odigo factur\'avel,"67,9\%","64,7\%","$-3{,}2$ pp"
+Cosseno top-1 m\'edio,"0,691","0,693","$+0{,}002$"
+Margem entre 1\textordmasculine\ e 2\textordmasculine,"0,029","0,031","$+0{,}002$"
+Cap\'itulo R (sintoma),"6,8\%","6,6\%","$-0{,}2$ pp"
+Cap\'itulo Z (fator),"5,2\%","5,1\%","$-0{,}1$ pp"
+Custo de embedding,573 s,3.144 s,"$5{,}5\times$"

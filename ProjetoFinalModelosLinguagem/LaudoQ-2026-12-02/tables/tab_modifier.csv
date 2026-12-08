@@ -1,0 +1,5 @@
+Modelo,Prompt,Eixo,$n$,AUROC,IC 95\%,"sens@esp 0,90"
+gemma3,modifier,laterality,197,0.631,$[0.59; 0.67]$,0.188
+gemma3,modifier,acuity,211,0.618,$[0.59; 0.65]$,0.137
+medgemma,modifier,laterality,196,0.605,$[0.57; 0.64]$,0.112
+medgemma,modifier,acuity,211,0.623,$[0.60; 0.65]$,0.104
