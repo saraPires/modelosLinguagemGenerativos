@@ -2,7 +2,7 @@
 
 **Projeto:** Avaliando a Qualidade de Laudos Médicos com o uso de LLMs
 **Programa:** Mestrado em Computação Aplicada — Modelos de Linguagem, Universidade Presbiteriana Mackenzie
-**Autores:** Rodrigo Madera, Sara Regina, Tiago Carvalho
+**Autores:** Rodrigo Madera, Sara Regina, Tiago Carvalho, Daianny Queiroz
 **Entrega:** artigo em formato SBC — 09/12/2026
 
 > Companheiro cronológico deste documento: **[DiarioDePesquisa.md](DiarioDePesquisa.md)**, que
