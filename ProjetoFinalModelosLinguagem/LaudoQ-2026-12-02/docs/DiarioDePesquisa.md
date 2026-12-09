@@ -1,7 +1,7 @@
 # Diário de pesquisa — LaudoQ
 
 **Projeto:** Avaliando a Qualidade de Laudos Médicos com o uso de LLMs
-**Autores:** Rodrigo Madera, Sara Regina, Tiago Carvalho · Mestrado em Computação Aplicada, Mackenzie
+**Autores:** Rodrigo Madera, Sara Regina, Tiago Carvalho, Daianny Queiroz · Mestrado em Computação Aplicada, Mackenzie
 **Registro:** por etapas, na ordem em que o trabalho ocorreu
 
 > Este diário é o registro **cronológico** do trabalho: a ordem real em que as coisas foram
